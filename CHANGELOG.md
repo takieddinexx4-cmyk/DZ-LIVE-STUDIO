@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to DZ LIVE STUDIO are documented here.
+The format follows Keep a Changelog; versions follow Semantic Versioning.
+
+## [1.0.1] - 2026-12-11
+
+### Changed
+
+- GitHub workflow also builds directly from repository source when
+  `CMakeLists.txt` and `scripts/ci/build.ps1` are at the repository root
+  (direct publish), while keeping the original ZIP-upload mode.
+
+## [1.0.0] - 2026-12-11
+
+First complete delivery: one ZIP uploaded to GitHub as-is, built and packaged
+by GitHub Actions on `windows-2022`.
+
+### Added
+
+- Native Windows 10/11 x64 application (C++20, Qt 6.12.1 QML, CMake),
+  Arabic RTL / English / French UI.
+- libobs (obs-studio 33.0.3) loaded dynamically at runtime; the app starts
+  with an honest engine-unavailable state when `obs.dll` is absent.
+- Scene/source management, preview, audio mixer, recording and output
+  settings built on the core engine abstraction.
+- Output paths with honest availability states:
+  - Path A (native TikTok partner output): unavailable, awaiting TikTok
+    partner approval — shown as unavailable, never faked.
+  - Path B (virtual camera/audio into TikTok LIVE Studio): preflight
+    detection and status; virtual camera driver/filter not bundled in
+    1.0.0, and acceptance by TikTok LIVE Studio is not guaranteed.
+  - Manual RTMP output where the user supplies their own server/key from an
+    authorized source.
+- TikTok Login Kit QR flow design via a self-hosted Auth Broker
+  (`services/auth_broker`); the broker is not hosted for you and the
+  `client_secret` never ships in the app or ZIP.
+- Event provider architecture; the community event provider is disabled by
+  default. TEST events are always labeled as TEST. No fake live data.
+- CI: `scripts/ci/build.ps1` (deps/build stages), pinned
+  `scripts/ci/deps.lock.json`, portable ZIP packaging, optional Inno Setup
+  per-user installer.
+- Documentation set under `docs/` including ADRs, security rules, TikTok
+  integration evidence table, and the Phase 0 human checklist.
+
+### Security
+
+- No TikTok password is ever requested. No cookies or session tokens are
+  collected, stored, or used. No reverse engineering of TikTok clients and
+  no impersonation of TikTok LIVE Studio.

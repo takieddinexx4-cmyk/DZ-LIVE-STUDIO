@@ -1,0 +1,22 @@
+{
+  "id": "countdown",
+  "name": {
+    "ar": "العد التنازلي",
+    "en": "Countdown",
+    "fr": "Compte à rebours"
+  },
+  "requiredEvents": [],
+  "settingsFields": [
+    {
+      "key": "minutes",
+      "type": "number",
+      "label": {
+        "ar": "الدقائق",
+        "en": "Minutes",
+        "fr": "Minutes"
+      }
+    }
+  ],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

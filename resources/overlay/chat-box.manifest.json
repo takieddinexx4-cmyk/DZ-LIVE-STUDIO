@@ -1,0 +1,14 @@
+{
+  "id": "chat-box",
+  "name": {
+    "ar": "الدردشة",
+    "en": "Chat Box",
+    "fr": "Chat"
+  },
+  "requiredEvents": [
+    "comment"
+  ],
+  "settingsFields": [],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

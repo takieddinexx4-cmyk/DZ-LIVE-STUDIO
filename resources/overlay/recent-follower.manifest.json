@@ -1,0 +1,14 @@
+{
+  "id": "recent-follower",
+  "name": {
+    "ar": "أحدث متابع",
+    "en": "Recent Follower",
+    "fr": "Dernier abonné"
+  },
+  "requiredEvents": [
+    "follow"
+  ],
+  "settingsFields": [],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

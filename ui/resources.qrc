@@ -1,0 +1,34 @@
+<RCC>
+    <qresource prefix="/qml">
+        <file>qml/Main.qml</file>
+        <file>qml/components/GlassCard.qml</file>
+        <file>qml/components/NavButton.qml</file>
+        <file>qml/components/StatusBadge.qml</file>
+        <file>qml/pages/PageDashboard.qml</file>
+        <file>qml/pages/PageStudio.qml</file>
+        <file>qml/pages/PageScenes.qml</file>
+        <file>qml/pages/PageSources.qml</file>
+        <file>qml/pages/PageAudio.qml</file>
+        <file>qml/pages/PageStream.qml</file>
+        <file>qml/pages/PageChat.qml</file>
+        <file>qml/pages/PageAlerts.qml</file>
+        <file>qml/pages/PageOverlays.qml</file>
+        <file>qml/pages/PageRecordings.qml</file>
+        <file>qml/pages/PagePerformance.qml</file>
+        <file>qml/pages/PageAccount.qml</file>
+        <file>qml/pages/PageSettings.qml</file>
+        <file>qml/pages/PageDiagnostics.qml</file>
+    </qresource>
+    <qresource prefix="/overlay">
+        <file alias="recent-follower.html">../resources/overlay/recent-follower.html</file>
+        <file alias="recent-gift.html">../resources/overlay/recent-gift.html</file>
+        <file alias="top-gifters.html">../resources/overlay/top-gifters.html</file>
+        <file alias="top-likers.html">../resources/overlay/top-likers.html</file>
+        <file alias="gift-goal.html">../resources/overlay/gift-goal.html</file>
+        <file alias="chat-box.html">../resources/overlay/chat-box.html</file>
+        <file alias="countdown.html">../resources/overlay/countdown.html</file>
+        <file alias="social-links.html">../resources/overlay/social-links.html</file>
+        <file alias="viewer-count.html">../resources/overlay/viewer-count.html</file>
+        <file alias="event-feed.html">../resources/overlay/event-feed.html</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,14 @@
+{
+  "id": "top-likers",
+  "name": {
+    "ar": "أفضل المعجبين",
+    "en": "Top Likers",
+    "fr": "Meilleurs likes"
+  },
+  "requiredEvents": [
+    "like"
+  ],
+  "settingsFields": [],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

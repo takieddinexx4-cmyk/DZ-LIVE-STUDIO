@@ -1,0 +1,24 @@
+{
+  "id": "gift-goal",
+  "name": {
+    "ar": "هدف الهدايا",
+    "en": "Gift Goal",
+    "fr": "Objectif cadeaux"
+  },
+  "requiredEvents": [
+    "gift"
+  ],
+  "settingsFields": [
+    {
+      "key": "goal",
+      "type": "number",
+      "label": {
+        "ar": "الهدف",
+        "en": "Goal",
+        "fr": "Objectif"
+      }
+    }
+  ],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

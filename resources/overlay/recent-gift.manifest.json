@@ -1,0 +1,14 @@
+{
+  "id": "recent-gift",
+  "name": {
+    "ar": "أحدث هدية",
+    "en": "Recent Gift",
+    "fr": "Dernier cadeau"
+  },
+  "requiredEvents": [
+    "gift"
+  ],
+  "settingsFields": [],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

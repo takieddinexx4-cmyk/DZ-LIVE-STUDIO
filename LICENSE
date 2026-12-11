@@ -1,0 +1,30 @@
+DZ LIVE STUDIO
+Copyright (C) 2026 DZ LIVE STUDIO contributors
+
+DZ LIVE STUDIO is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 2 of the License, or (at your option)
+any later version. Its SPDX identifier is GPL-2.0-or-later.
+
+DZ LIVE STUDIO is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+for more details.
+
+You should have received a copy of the GNU General Public License along
+with DZ LIVE STUDIO. If not, see <https://www.gnu.org/licenses/>.
+
+The full text of the GNU General Public License, version 2, is available
+at:
+
+    https://www.gnu.org/licenses/gpl-2.0.txt
+
+Third-party components bundled or loaded at runtime keep their own
+licenses; see the LICENSES/ directory:
+
+  - Qt (LGPLv3 / GPL options)      -> LICENSES/Qt-LGPL.md
+  - libobs / obs-studio (GPL-2.0-or-later) -> LICENSES/libobs-GPL.md
+  - FFmpeg (LGPL / GPL depending on build) -> LICENSES/FFmpeg.md
+
+DZ LIVE STUDIO is not affiliated with, endorsed by, or sponsored by
+TikTok, ByteDance, or the OBS Project.

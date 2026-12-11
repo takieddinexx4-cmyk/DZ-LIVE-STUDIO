@@ -1,0 +1,22 @@
+{
+  "id": "social-links",
+  "name": {
+    "ar": "روابط التواصل",
+    "en": "Social Links",
+    "fr": "Liens sociaux"
+  },
+  "requiredEvents": [],
+  "settingsFields": [
+    {
+      "key": "links",
+      "type": "json",
+      "label": {
+        "ar": "الروابط",
+        "en": "Links",
+        "fr": "Liens"
+      }
+    }
+  ],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

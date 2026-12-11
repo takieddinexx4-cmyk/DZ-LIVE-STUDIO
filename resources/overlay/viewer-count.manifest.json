@@ -1,0 +1,14 @@
+{
+  "id": "viewer-count",
+  "name": {
+    "ar": "عدد المشاهدين",
+    "en": "Viewer Count",
+    "fr": "Spectateurs"
+  },
+  "requiredEvents": [
+    "viewer_count"
+  ],
+  "settingsFields": [],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

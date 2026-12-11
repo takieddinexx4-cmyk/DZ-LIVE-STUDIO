@@ -1,0 +1,45 @@
+# Build output
+build/
+dist/
+dist-stage/
+.cache/
+out/
+*.zip
+!DZ-LIVE-STUDIO.zip
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+CMakeUserPresets.json
+
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+credentials.json
+secrets.json
+
+# Python (Auth Broker / tooling)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (if any tooling is added)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs / temp
+*.log
+*.tmp

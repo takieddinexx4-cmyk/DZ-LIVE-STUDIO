@@ -1,0 +1,21 @@
+{
+  "id": "event-feed",
+  "name": {
+    "ar": "سجل الأحداث",
+    "en": "Event Feed",
+    "fr": "Flux d'événements"
+  },
+  "requiredEvents": [
+    "comment",
+    "gift",
+    "like",
+    "follow",
+    "share",
+    "join",
+    "viewer_count",
+    "subscribe"
+  ],
+  "settingsFields": [],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}

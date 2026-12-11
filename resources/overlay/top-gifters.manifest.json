@@ -1,0 +1,14 @@
+{
+  "id": "top-gifters",
+  "name": {
+    "ar": "أفضل مرسلي الهدايا",
+    "en": "Top Gifters",
+    "fr": "Meilleurs donateurs"
+  },
+  "requiredEvents": [
+    "gift"
+  ],
+  "settingsFields": [],
+  "minAppVersion": "1.0.0",
+  "version": "1.0.0"
+}
