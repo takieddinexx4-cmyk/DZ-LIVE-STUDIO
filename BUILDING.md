@@ -4,7 +4,7 @@ Pinned toolchain (see `scripts/ci/deps.lock.json` — nothing is unpinned):
 
 | Dependency | Pin |
 |---|---|
-| Qt | 6.12.1, `win64_msvc2022_64` (via aqtinstall 3.3.0) |
+| Qt | 6.10.3, `win64_msvc2022_64` (via aqtinstall 3.3.0) |
 | obs-studio / libobs | tag 33.0.3, `obsproject/obs-studio` |
 | Python | 3.12 (dependency installation only) |
 | CMake | >= 3.28 |
@@ -35,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File scripts\ci\build.ps1 -Stage build
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
   -DCMAKE_BUILD_TYPE=Release -DDZ_WITH_QT=ON -DDZ_WITH_LIBOBS=ON `
-  -DCMAKE_PREFIX_PATH=<path-to-Qt>\6.12.1\msvc2022_64
+  -DCMAKE_PREFIX_PATH=<path-to-Qt>\6.10.3\msvc2022_64
 cmake --build build --config Release --parallel
 ctest --test-dir build -C Release --output-on-failure
 ```

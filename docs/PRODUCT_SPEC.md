@@ -3,7 +3,7 @@
 ## Product
 
 DZ LIVE STUDIO 1.0.0 — native Windows 10/11 x64 streaming studio for
-TikTok LIVE creators. C++20, Qt 6.12.1 QML (Arabic RTL / English / French),
+TikTok LIVE creators. C++20, Qt 6.10.3 QML (Arabic RTL / English / French),
 libobs (obs-studio 33.0.3) dynamically loaded, SQLite, CMake,
 GPL-2.0-or-later.
 

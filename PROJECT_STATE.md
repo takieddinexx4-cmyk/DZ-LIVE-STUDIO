@@ -1,7 +1,7 @@
 # Project State
 
 - **Version:** 1.0.0 (2026-12-11)
-- **Platform:** Windows 10/11 x64, C++20, Qt 6.12.1, libobs (obs-studio
+- **Platform:** Windows 10/11 x64, C++20, Qt 6.10.3, libobs (obs-studio
   33.0.3, dynamically loaded), CMake, GPL-2.0-or-later.
 - **Delivery:** one `DZ-LIVE-STUDIO.zip` uploaded to GitHub as-is plus a
   workflow file; GitHub Actions (`windows-2022`) extracts, builds, tests,

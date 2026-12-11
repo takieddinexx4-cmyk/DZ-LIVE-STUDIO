@@ -1,6 +1,6 @@
 # Architecture
 
-DZ LIVE STUDIO is a native Windows 10/11 x64 app: C++20 core, Qt 6.12.1
+DZ LIVE STUDIO is a native Windows 10/11 x64 app: C++20 core, Qt 6.10.3
 QML UI (Arabic RTL / English / French), libobs (obs-studio 33.0.3) loaded
 dynamically at runtime, SQLite for local state, CMake build.
 

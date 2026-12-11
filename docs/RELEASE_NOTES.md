@@ -4,7 +4,7 @@ Date: 2026-12-11. Windows 10/11 x64. GPL-2.0-or-later.
 
 ## What this is
 
-First complete delivery of DZ LIVE STUDIO: a native C++20 / Qt 6.12.1 /
+First complete delivery of DZ LIVE STUDIO: a native C++20 / Qt 6.10.3 /
 libobs (obs-studio 33.0.3) streaming studio with Arabic RTL, English, and
 French UI. Delivered as one ZIP uploaded to GitHub as-is; GitHub Actions
 builds, tests, and packages it into a portable ZIP (optional per-user Inno

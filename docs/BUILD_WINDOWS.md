@@ -28,7 +28,7 @@ same `-CacheDir` for both stages.
 ## What each stage does
 
 **deps** — reads `scripts/ci/deps.lock.json`; skips work when the cache
-marker matches and the files exist; installs Qt 6.12.1
+marker matches and the files exist; installs Qt 6.10.3
 (`win64_msvc2022_64`) via `aqtinstall==3.3.0`; fetches the official
 obs-studio 33.0.3 Windows x64 zip from the GitHub release API (PDB/arm64
 assets excluded). The OBS fetch is non-fatal: failure logs a warning and

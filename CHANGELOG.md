@@ -3,6 +3,15 @@
 All notable changes to DZ LIVE STUDIO are documented here.
 The format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [1.0.2] - 2026-12-11
+
+### Fixed
+
+- CI dependency stage failed with Qt 6.12.1: aqtinstall 3.3.0 cannot read
+  the Qt >= 6.11 repository metadata (Updates.xml checksum failure,
+  verified locally with `aqt list-qt`). Pinned Qt to 6.10.3
+  (`win64_msvc2022_64` verified available) in deps.lock.json and docs.
+
 ## [1.0.1] - 2026-12-11
 
 ### Changed
