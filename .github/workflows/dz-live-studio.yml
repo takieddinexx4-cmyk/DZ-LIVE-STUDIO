@@ -1,0 +1,162 @@
+name: DZ LIVE STUDIO - Build from ZIP
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '**.zip'
+      - '.github/workflows/**'
+      - 'CMakeLists.txt'
+      - 'app/**'
+      - 'core/**'
+      - 'ui/**'
+      - 'resources/**'
+      - 'services/**'
+      - 'packaging/**'
+      - 'tests/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dz-live-studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    name: Build Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 240
+    env:
+      DZ_ZIP_NAME: DZ-LIVE-STUDIO.zip
+      DZ_SRC: _src
+      DZ_CACHE: C:\dz-cache
+      DZ_DIST: dist
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP automatically
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ws = $env:GITHUB_WORKSPACE
+          if ((Test-Path (Join-Path $ws 'CMakeLists.txt')) -and (Test-Path (Join-Path $ws 'scripts/ci/build.ps1'))) {
+            $ver = 'dev'
+            $vf = Join-Path $ws 'VERSION'
+            if (Test-Path $vf) { $ver = (Get-Content $vf -Raw).Trim() }
+            "DZ_ROOT=$ws"    | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            "DZ_VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            Write-Host "Using repository source directly: $ws"
+            Write-Host "Version: $ver"
+            exit 0
+          }
+          $zip = Get-ChildItem -Path $ws -Filter $env:DZ_ZIP_NAME -File -Recurse | Select-Object -First 1
+          if (-not $zip) {
+            $all = @(Get-ChildItem -Path $ws -Filter '*.zip' -File -Recurse)
+            if ($all.Count -eq 1) { $zip = $all[0] }
+            elseif ($all.Count -eq 0) { throw "No ZIP file found. Upload $($env:DZ_ZIP_NAME) to the repository root." }
+            else { throw "Several ZIP files found ($($all.Name -join ', ')). Keep only $($env:DZ_ZIP_NAME)." }
+          }
+          Write-Host ("Using ZIP: {0} ({1} MB)" -f $zip.FullName, [math]::Round($zip.Length / 1MB, 2))
+
+          $dest = Join-Path $ws $env:DZ_SRC
+          if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+          New-Item -ItemType Directory -Path $dest | Out-Null
+
+          $ok = $false
+          try {
+            & 7z x $zip.FullName "-o$dest" -y | Out-Null
+            $ok = ($LASTEXITCODE -eq 0)
+          } catch { $ok = $false }
+          if (-not $ok) {
+            Write-Warning '7z extraction failed, falling back to Expand-Archive'
+            Expand-Archive -Path $zip.FullName -DestinationPath $dest -Force
+          }
+
+          $script = Get-ChildItem -Path $dest -Recurse -File -Filter 'build.ps1' |
+                    Where-Object { $_.FullName -match '[\\/]scripts[\\/]ci[\\/]build\.ps1$' } |
+                    Sort-Object { $_.FullName.Length } |
+                    Select-Object -First 1
+          if (-not $script) { throw 'scripts/ci/build.ps1 was not found inside the ZIP.' }
+
+          $root = $script.Directory.Parent.Parent.FullName
+          if (-not (Test-Path (Join-Path $root 'CMakeLists.txt'))) { throw "CMakeLists.txt not found in project root: $root" }
+
+          $ver = 'dev'
+          $vf = Join-Path $root 'VERSION'
+          if (Test-Path $vf) { $ver = (Get-Content $vf -Raw).Trim() }
+
+          "DZ_ROOT=$root"   | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "DZ_VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Project root: $root"
+          Write-Host "Version: $ver"
+
+      - name: Set up Python (for aqtinstall)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore dependency cache
+        id: deps-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.DZ_CACHE }}
+          key: dz-deps-win64-${{ hashFiles('**/scripts/ci/deps.lock.json') }}
+
+      - name: Prepare dependencies (Qt, libobs, FFmpeg)
+        shell: pwsh
+        run: |
+          Set-Location $env:DZ_ROOT
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/ci/build.ps1 -Stage deps -CacheDir $env:DZ_CACHE
+
+      - name: Save dependency cache
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.DZ_CACHE }}
+          key: ${{ steps.deps-cache.outputs.cache-primary-key }}
+
+      - name: Build, test and package
+        shell: pwsh
+        run: |
+          Set-Location $env:DZ_ROOT
+          $out = Join-Path $env:GITHUB_WORKSPACE $env:DZ_DIST
+          pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/ci/build.ps1 -Stage build -CacheDir $env:DZ_CACHE -OutDir $out
+
+      - name: Upload Windows build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DZ-LIVE-STUDIO-${{ env.DZ_VERSION }}-win64
+          path: ${{ env.DZ_DIST }}/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DZ-LIVE-STUDIO-logs-${{ github.run_number }}
+          path: |
+            ${{ env.DZ_SRC }}/**/build/logs/**
+            build/logs/**
+            ${{ env.DZ_SRC }}/**/CMakeFiles/*.log
+            build/CMakeFiles/*.log
+            ${{ env.DZ_SRC }}/**/CMakeFiles/CMakeConfigureLog.yaml
+            build/CMakeFiles/CMakeConfigureLog.yaml
+            ${{ env.DZ_SRC }}/**/Testing/Temporary/LastTest.log
+            build/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+
+      - name: Publish GitHub Release (pre-release)
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: DZ LIVE STUDIO ${{ env.DZ_VERSION }} (build ${{ github.run_number }})
+          prerelease: true
+          files: ${{ env.DZ_DIST }}/*
