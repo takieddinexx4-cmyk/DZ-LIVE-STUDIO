@@ -655,7 +655,7 @@ void AppController::addSource(const QString& kind) {
     dz::core::SceneSource source;
     source.id = ss(QUuid::createUuid().toString(QUuid::WithoutBraces));
     source.kind = dz::core::parseSourceKind(ss(kind.trimmed()));
-    source.name = qs(dz::core::sourceKindName(source.kind));
+    source.name = dz::core::sourceKindName(source.kind);
     source.visible = true;
     source.width = m_settings.canvasWidth;
     source.height = m_settings.canvasHeight;

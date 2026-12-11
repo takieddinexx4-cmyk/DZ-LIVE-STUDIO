@@ -3,6 +3,22 @@
 All notable changes to DZ LIVE STUDIO are documented here.
 The format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [1.0.3] - 2026-12-11
+
+### Fixed
+
+- CI run #2 failed in "Build, test and package" (~62 s): compile error in
+  `app/app_controller.cpp` (`addSource` assigned a `QString` to
+  `std::string source.name`); the app sources had never been compiled
+  before. Fixed, and all app/core/test sources now compile and link
+  locally against Qt 6.10.3 (Linux gcc_64) as a pre-CI check.
+- Explicit `<string>`/`<QByteArray>` includes in
+  `app/credential_store.cpp` (Windows branch relied on transitive
+  includes).
+- `scripts/ci/build.ps1` now emits the failure message and the last 40
+  log lines as GitHub `::error::` annotations, so future CI failures are
+  diagnosable from the run summary without step-log access.
+
 ## [1.0.2] - 2026-12-11
 
 ### Fixed

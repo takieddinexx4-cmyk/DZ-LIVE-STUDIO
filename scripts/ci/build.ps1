@@ -66,6 +66,14 @@ function Write-Banner {
     Write-Host '================================================================'
 }
 
+function Write-ErrorAnnotation {
+    param([Parameter(Mandatory = $true)][string]$Message)
+    # GitHub Actions annotation: visible on the run summary without sign-in
+    # to the step log. Escape per workflow-command rules.
+    $escaped = $Message.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+    Write-Host "::error::$escaped"
+}
+
 function Invoke-Native {
     param(
         [Parameter(Mandatory = $true)][string]$FilePath,
@@ -75,6 +83,7 @@ function Invoke-Native {
     Write-Host ("> " + $FilePath + " " + ($Arguments -join ' '))
     & $FilePath @Arguments
     if ($LASTEXITCODE -ne 0) {
+        Write-ErrorAnnotation "$What failed with exit code $LASTEXITCODE : $FilePath $($Arguments -join ' ')"
         throw "$What failed with exit code $LASTEXITCODE : $FilePath $($Arguments -join ' ')"
     }
 }
@@ -507,10 +516,33 @@ try {
     Write-Host "Stage '$Stage' completed successfully."
 } catch {
     $exitCode = 1
+    $failureMessage = $_.Exception.Message
     Write-Host ''
     Write-Host "ERROR: stage '$Stage' failed." -ForegroundColor Red
-    Write-Host $_.Exception.Message -ForegroundColor Red
+    Write-Host $failureMessage -ForegroundColor Red
     Write-Host "See log: $LogFile" -ForegroundColor Red
+    # Surface the failure publicly as GitHub annotations: the exception and
+    # the last log lines (compiler/test errors), readable without opening
+    # the step log. Stop the transcript first so the log file is complete.
+    if ($script:TranscriptStarted) {
+        try { Stop-Transcript | Out-Null } catch { }
+        $script:TranscriptStarted = $false
+    }
+    Write-ErrorAnnotation "stage '$Stage' failed: $failureMessage"
+    try {
+        if (Test-Path $LogFile) {
+            $tail = @(Get-Content -Path $LogFile -Tail 40 -ErrorAction Stop)
+            foreach ($line in $tail) {
+                $text = [string]$line
+                if ($text.Length -gt 500) { $text = $text.Substring(0, 500) }
+                if (-not [string]::IsNullOrWhiteSpace($text)) {
+                    Write-ErrorAnnotation $text
+                }
+            }
+        }
+    } catch {
+        Write-ErrorAnnotation "could not read log tail from ${LogFile}: $_"
+    }
 } finally {
     if ($script:TranscriptStarted) {
         try { Stop-Transcript | Out-Null } catch { }
