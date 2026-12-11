@@ -3,6 +3,15 @@
 All notable changes to DZ LIVE STUDIO are documented here.
 The format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [1.0.4] - 2026-12-11
+
+### Fixed
+
+- CI run #3 compiled and linked, then `DZLiveStudio.exe --self-test`
+  died with 0xC0000135 (DLL not found): Qt DLLs are not beside the exe
+  until windeployqt runs at packaging. build.ps1 now puts Qt `bin` on
+  PATH before ctest and the self-test.
+
 ## [1.0.3] - 2026-12-11
 
 ### Fixed

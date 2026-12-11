@@ -345,6 +345,11 @@ function Invoke-BuildStage {
         '--build', $BuildDir, '--config', 'Release', '--parallel'
     )
 
+    # Qt DLLs are not beside the freshly built exe yet (windeployqt runs
+    # during packaging), so put Qt bin on PATH for ctest and self-test;
+    # otherwise the exe dies with 0xC0000135 (DLL not found).
+    $env:PATH = (Join-Path $QtPath 'bin') + ';' + $env:PATH
+
     Write-Banner 'ctest (Release)'
     Invoke-Native -FilePath $ctest.Source -What 'ctest' -Arguments @(
         '--test-dir', $BuildDir, '-C', 'Release', '--output-on-failure'

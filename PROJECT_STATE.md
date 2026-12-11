@@ -1,6 +1,6 @@
 # Project State
 
-- **Version:** 1.0.3 (2026-12-11)
+- **Version:** 1.0.4 (2026-12-11)
 - **Platform:** Windows 10/11 x64, C++20, Qt 6.10.3, libobs (obs-studio
   33.0.3, dynamically loaded), CMake, GPL-2.0-or-later.
 - **Delivery:** one `DZ-LIVE-STUDIO.zip` uploaded to GitHub as-is plus a
@@ -11,7 +11,7 @@
 
 - Run #1 failed in deps (Qt 6.12.1/aqtinstall metadata) -> fixed in 1.0.2
   (Qt 6.10.3). Run #2: deps passed, build step failed after ~62 s ->
-  app compile error fixed in 1.0.3; build.ps1 now publishes failure log
+  app compile error fixed in 1.0.4; build.ps1 now publishes failure log
   tails as GitHub annotations. Windows build success is NOT verified yet.
 
 ## Done in 1.0.0
