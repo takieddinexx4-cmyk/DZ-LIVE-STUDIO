@@ -3,6 +3,16 @@
 All notable changes to DZ LIVE STUDIO are documented here.
 The format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [1.0.5] - 2026-12-11
+
+### Fixed
+
+- First on-device launch failed with "Entry Point Not Found"
+  (QtPrivate_6_10_3 in Qt6Qml.dll): packaging copied the OBS runtime
+  after windeployqt, overwriting the app's Qt 6.10.3 DLLs with OBS's
+  older bundled Qt. OBS copy now excludes Qt6*.dll, and CI runs the
+  staged packaged exe --self-test before zipping to catch this class.
+
 ## [1.0.4] - 2026-12-11
 
 ### Fixed

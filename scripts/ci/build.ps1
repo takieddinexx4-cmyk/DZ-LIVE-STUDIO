@@ -404,7 +404,12 @@ function Invoke-BuildStage {
     if ($null -ne $obsDll) {
         $obsBinDir = $obsDll.DirectoryName
         Write-Host "Copying OBS runtime from $obsBinDir"
-        Copy-Item -Path (Join-Path $obsBinDir '*') -Destination $StageDir -Recurse -Force
+        # Exclude OBS's bundled Qt DLLs: they are an older Qt and would
+        # overwrite the app's Qt 6.10.3 DLLs from windeployqt, causing
+        # 'Entry Point Not Found' (QtPrivate_6_10_3) at launch.
+        Get-ChildItem -Path $obsBinDir -Force | Where-Object { $_.Name -notlike 'Qt6*.dll' } | ForEach-Object {
+            Copy-Item -Path $_.FullName -Destination $StageDir -Recurse -Force
+        }
 
         $dataCandidates = @(
             (Join-Path $obsBinDir '..\data'),
@@ -464,6 +469,15 @@ function Invoke-BuildStage {
     ) -join "`r`n"
     Set-Content -Path (Join-Path $StageDir 'BUILD_INFO.txt') -Value $buildInfo -Encoding ASCII
     Set-Content -Path (Join-Path $OutDirAbs 'BUILD_INFO.txt') -Value $buildInfo -Encoding ASCII
+
+    Write-Banner 'Packaged self-test (staged exe with packaged DLLs)'
+    $stagedExe = Join-Path $StageDir 'DZLiveStudio.exe'
+    $packTest = Start-Process -FilePath $stagedExe -ArgumentList '--self-test' `
+        -Wait -PassThru -NoNewWindow -WorkingDirectory $StageDir
+    if ($packTest.ExitCode -ne 0) {
+        throw "Packaged DZLiveStudio.exe --self-test failed with exit code $($packTest.ExitCode)"
+    }
+    Write-Host 'Packaged self-test passed (exit 0).'
 
     $zipName = "DZ-LIVE-STUDIO-$AppVersion-win64-portable.zip"
     $zipPath = Join-Path $OutDirAbs $zipName
